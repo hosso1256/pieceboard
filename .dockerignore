@@ -1,0 +1,9 @@
+node_modules
+**/node_modules
+**/dist
+.git
+coverage
+apps/server/data/*
+!apps/server/data/uploads
+!apps/server/data/uploads/.gitkeep
+*.log

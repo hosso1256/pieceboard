@@ -1,0 +1,31 @@
+{
+  "name": "pieceboard",
+  "version": "4.2.0",
+  "private": true,
+  "description": "PieceBoard Ultimate V4.2 Real Photos Hotfix — resilient real-photo loading, coordinated dev ports, 1080-photo catalog, 5000-piece engine, creator, multiplayer, seasons, tournaments, education and business tools",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean",
+    "dev:web": "pnpm --filter @pieceboard/web dev",
+    "dev:server": "pnpm --filter @pieceboard/server dev",
+    "start": "pnpm --filter @pieceboard/server start",
+    "test:server": "pnpm --filter @pieceboard/server test",
+    "test:e2e": "pnpm --filter @pieceboard/server test:e2e",
+    "backup": "pnpm --filter @pieceboard/server backup",
+    "qa:catalog": "node scripts/catalog-audit.mjs",
+    "qa:smoke": "node scripts/smoke-server.mjs",
+    "qa:load": "node scripts/load-test.mjs",
+    "qa": "pnpm qa:catalog && pnpm test:server && pnpm qa:smoke && pnpm qa:load && pnpm typecheck",
+    "photos:prewarm": "node scripts/prewarm-real-photos.mjs --limit=30 --width=800",
+    "photos:prewarm:all": "node scripts/prewarm-real-photos.mjs --all --full"
+  },
+  "engines": {
+    "node": ">=22.5.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.9"
+}
